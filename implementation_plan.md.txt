@@ -1,0 +1,56 @@
+# Implementation Plan: Rescue-Safe Hackathon Project
+
+This document outlines the detailed plan to build the Rescue-Safe Proof of Concept (PoC) on your local laptop.
+
+## Goal Description
+To build a functional simulation demonstrating Post-Quantum Cryptography (PQC) securing communication links between a Ground Control Station (GCS) and a drone, protecting it from spoofing attacks.
+
+## Architecture Overview
+The system will consist of three separate Python scripts simulating the key entities:
+1.  **Drone Node (`drone.py`)**: Acts as a server listening for commands. Holds the public key for verification.
+2.  **Ground Control Station (`gcs.py`)**: Acts as the authorized client. Holds the private key. Signs commands before sending.
+3.  **Hacker/Adversary (`hacker.py`)**: Acts as a malicious client attempting to send forged commands to the drone.
+
+## Technology Stack
+*   **Language**: Python 3.x
+*   **Cryptography**: `oqs-python` (Open Quantum Safe wrapper), specifically using NIST-standardized algorithms like CRYSTALS-Dilithium or Falcon.
+*   **Networking**: Standard Python `socket` library for TCP/UDP communication.
+
+## Step-by-Step Implementation Strategy
+
+### Phase 1: Environment Setup
+1.  Ensure Python is installed.
+2.  Create a virtual environment (`python -m venv venv`).
+3.  Install the Open Quantum Safe Python wrapper: `pip install liboqs-python` (or similar depending on OS compatibility; we may need pre-compiled binaries for Windows or use WSL if native compilation is tricky). Alternatively, we can use a simpler pure-Python cryptographic library to simulate the *structure* of PQC if `liboqs` proves difficult to install within hackathon time constraints.
+
+### Phase 2: Cryptographic Foundation (`crypto_utils.py`)
+Create a shared module to handle the heavy lifting:
+*   `generate_keypair()`: Returns a public/private key pair.
+*   `sign_message(private_key, message)`: Applies the PQC algorithm to sign the string.
+*   `verify_signature(public_key, message, signature)`: Returns True/False.
+
+### Phase 3: The Drone Server (`drone.py`)
+1.  Load the pre-generated Public Key.
+2.  Open a socket listening on port (e.g., `localhost:5000`).
+3.  Accept incoming connections and receive JSON payloads (containing `command` and `signature`).
+4.  Pass the payload to `verify_signature()`.
+5.  **Logic**:
+    *   If True: Log success and distinctively print the executed command (e.g., in green).
+    *   If False: Log a severe warning and discard the command (e.g., in red).
+
+### Phase 4: The Ground Control Station (`gcs.py`)
+1.  Load the pre-generated Private Key.
+2.  Provide a simple command-line interface (CLI) to select a command (e.g., "1. Deploy Medkit", "2. Return to Base").
+3.  Sign the selected command.
+4.  Package the command and signature into JSON.
+5.  Connect to `localhost:5000` and transmit the payload.
+
+### Phase 5: The Adversary (`hacker.py`)
+1.  Does *not* have the Private Key.
+2.  Constructs a malicious payload (e.g., `{"command": "CRASH", "signature": "fake_data"}`).
+3.  Connects to `localhost:5000` and transmits the payload.
+
+## User Review Required
+We need to decide on the cryptography library. `liboqs-python` is the industry standard for this research, but building it on Windows can sometimes require installing C++ Build Tools. 
+
+**Question for User**: Are you comfortable installing C++ Build Tools on your Windows machine, or would you prefer we design a simpler pure-Python simulation that functionally mimics how PQC behaves (to guarantee it works smoothly for your hackathon presentation without installation headaches)?

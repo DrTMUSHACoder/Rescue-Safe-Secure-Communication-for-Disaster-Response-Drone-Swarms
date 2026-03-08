@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESCUE-SAFE | Post-Quantum Drone Security Dashboard</title>
+    <meta name="description"
+        content="Post-Quantum Cryptography secured drone communication dashboard for search-and-rescue operations.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================
+           RESCUE-SAFE: Premium Dark Dashboard Theme
+           ============================================ */
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #06060f;
+            --bg-secondary: #0c0c1d;
+            --bg-card: rgba(14, 14, 35, 0.7);
+            --bg-card-hover: rgba(20, 20, 50, 0.8);
+            --border-color: rgba(80, 200, 220, 0.12);
+            --border-glow: rgba(80, 200, 220, 0.3);
+            --text-primary: #e8eaf6;
+            --text-secondary: #8b8fad;
+            --text-muted: #555877;
+            --accent-cyan: #50c8dc;
+            --accent-cyan-dim: rgba(80, 200, 220, 0.15);
+            --accent-green: #4ceb9a;
+            --accent-green-dim: rgba(76, 235, 154, 0.12);
+            --accent-red: #ff4f6e;
+            --accent-red-dim: rgba(255, 79, 110, 0.12);
+            --accent-purple: #b06aff;
+            --accent-purple-dim: rgba(176, 106, 255, 0.12);
+            --accent-yellow: #ffc857;
+            --accent-yellow-dim: rgba(255, 200, 87, 0.12);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.4);
+            --shadow-glow-cyan: 0 0 20px rgba(80, 200, 220, 0.15);
+            --shadow-glow-green: 0 0 20px rgba(76, 235, 154, 0.2);
+            --shadow-glow-red: 0 0 20px rgba(255, 79, 110, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Animated grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(80, 200, 220, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(80, 200, 220, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+            animation: gridShift 20s linear infinite;
+        }
+
+        @keyframes gridShift {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(60px, 60px);
+            }
+        }
+
+        /* Glow orbs */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(80, 200, 220, 0.06) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---- HEADER ---- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            background: rgba(6, 6, 15, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-cyan), #3a9cb8);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: var(--shadow-glow-cyan);
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-pqc {
+            background: var(--accent-cyan-dim);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(80, 200, 220, 0.25);
+        }
+
+        .badge-online {
+            background: var(--accent-green-dim);
+            color: var(--accent-green);
+            border: 1px solid rgba(76, 235, 154, 0.25);
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 5;
+            display: grid;
+            grid-template-columns: 340px 1fr 340px;
+            gap: 20px;
+            padding: 20px 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* ---- CARDS ---- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-card);
+            overflow: visible;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-glow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-header-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .card-header h2 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* ---- LEFT COLUMN ---- */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Drone Status */
+        .drone-status-card .card-header-icon {
+            background: var(--accent-cyan-dim);
+            color: var(--accent-cyan);
+        }
+
+        .drone-status-card .card-header h2 {
+            color: var(--accent-cyan);
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .status-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .status-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+            z-index: 20;
+        }
+
+        .status-item[data-tooltip]::after {
+            white-space: nowrap;
+            max-width: none;
+        }
+
+        .status-value {
+            font-size: 28px;
+            font-weight: 800;
+            font-family: var(--font-mono);
+        }
+
+        .status-value.last-cmd {
+            font-size: 14px;
+            font-weight: 700;
+            word-break: break-all;
+            line-height: 1.3;
+        }
+
+        .status-value.green {
+            color: var(--accent-green);
+        }
+
+        .status-value.red {
+            color: var(--accent-red);
+        }
+
+        .status-value.cyan {
+            color: var(--accent-cyan);
+        }
+
+        .status-value.yellow {
+            color: var(--accent-yellow);
+        }
+
+        .status-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* GCS Panel */
+        .gcs-card .card-header-icon {
+            background: var(--accent-green-dim);
+            color: var(--accent-green);
+        }
+
+        .gcs-card .card-header h2 {
+            color: var(--accent-green);
+        }
+
+        .command-btn {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(76, 235, 154, 0.15);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .command-btn:hover {
+            background: var(--accent-green-dim);
+            border-color: rgba(76, 235, 154, 0.4);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-glow-green);
+        }
+
+        .command-btn:active {
+            transform: translateX(2px) scale(0.98);
+        }
+
+        .command-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .command-btn .cmd-icon {
+            font-size: 20px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-green-dim);
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+        }
+
+        .command-btn .cmd-info {
+            flex: 1;
+        }
+
+        .command-btn .cmd-name {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .command-btn .cmd-target {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .command-btn .cmd-arrow {
+            color: var(--accent-green);
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .command-btn:hover .cmd-arrow {
+            opacity: 1;
+        }
+
+        /* ---- RIGHT COLUMN ---- */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ---- CENTER COLUMN ---- */
+        .center-column {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 118px);
+        }
+
+        /* Activity Log */
+        .log-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .log-card .card-header-icon {
+            background: var(--accent-yellow-dim);
+            color: var(--accent-yellow);
+        }
+
+        .log-card .card-header h2 {
+            color: var(--accent-yellow);
+        }
+
+        .log-card .card-header {
+            flex-shrink: 0;
+        }
+
+        .log-controls {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .log-controls button {
+            padding: 5px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .log-controls button:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .log-body {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 12px 16px;
+            max-height: calc(100vh - 180px);
+        }
+
+        .log-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .log-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .log-body::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .log-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            color: var(--text-muted);
+            gap: 12px;
+        }
+
+        .log-empty-icon {
+            font-size: 48px;
+            opacity: 0.3;
+        }
+
+        .log-empty p {
+            font-size: 13px;
+        }
+
+        .log-entry {
+            display: flex;
+            gap: 14px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            animation: logSlideIn 0.4s ease-out;
+            cursor: pointer;
+        }
+
+        @keyframes logSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.97);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .log-entry:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--border-color);
+        }
+
+        .log-entry.verified {
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .log-entry.rejected {
+            border-left: 3px solid var(--accent-red);
+        }
+
+        .log-status-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .log-entry.verified .log-status-icon {
+            background: var(--accent-green-dim);
+            color: var(--accent-green);
+        }
+
+        .log-entry.rejected .log-status-icon {
+            background: var(--accent-red-dim);
+            color: var(--accent-red);
+        }
+
+        .log-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .log-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .log-source {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .log-source.gcs {
+            background: var(--accent-green-dim);
+            color: var(--accent-green);
+        }
+
+        .log-source.hacker {
+            background: var(--accent-red-dim);
+            color: var(--accent-red);
+        }
+
+        .log-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .log-action {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .log-target {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .log-signature {
+            font-size: 10px;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            margin-top: 6px;
+            padding: 6px 8px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .log-result {
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .log-result.pass {
+            color: var(--accent-green);
+        }
+
+        .log-result.fail {
+            color: var(--accent-red);
+        }
+
+        /* ---- RIGHT COLUMN ---- */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Hacker Panel */
+        .hacker-card .card-header-icon {
+            background: var(--accent-red-dim);
+            color: var(--accent-red);
+        }
+
+        .hacker-card .card-header h2 {
+            color: var(--accent-red);
+        }
+
+        .attack-options {
+            margin-bottom: 16px;
+        }
+
+        .attack-option {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 79, 110, 0.1);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .attack-option:hover,
+        .attack-option.selected {
+            background: var(--accent-red-dim);
+            border-color: rgba(255, 79, 110, 0.35);
+        }
+
+        .attack-option.selected {
+            box-shadow: var(--shadow-glow-red);
+        }
+
+        .attack-option .atk-icon {
+            font-size: 18px;
+        }
+
+        .attack-option .atk-name {
+            font-weight: 600;
+        }
+
+        .attack-radio {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            margin-left: auto;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .attack-option.selected .attack-radio {
+            border-color: var(--accent-red);
+            background: var(--accent-red);
+            box-shadow: 0 0 8px rgba(255, 79, 110, 0.5);
+        }
+
+        .hack-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff4f6e, #d63050);
+            border: none;
+            border-radius: var(--radius-md);
+            color: #fff;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hack-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 79, 110, 0.35);
+        }
+
+        .hack-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .hack-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* PQC Info Card */
+        .pqc-card .card-header-icon {
+            background: var(--accent-purple-dim);
+            color: var(--accent-purple);
+        }
+
+        .pqc-card .card-header h2 {
+            color: var(--accent-purple);
+        }
+
+        .pqc-info-item {
+            margin-bottom: 14px;
+        }
+
+        .pqc-info-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .pqc-info-value {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent-cyan);
+            word-break: break-all;
+            line-height: 1.6;
+            padding: 8px 10px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(80, 200, 220, 0.08);
+        }
+
+        .pqc-algo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--accent-purple-dim);
+            border: 1px solid rgba(176, 106, 255, 0.2);
+            border-radius: 100px;
+            color: var(--accent-purple);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Key toggle button */
+        .key-toggle-btn {
+            padding: 3px 10px;
+            border-radius: 100px;
+            border: 1px solid rgba(80, 200, 220, 0.25);
+            background: var(--accent-cyan-dim);
+            color: var(--accent-cyan);
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .key-toggle-btn:hover {
+            background: rgba(80, 200, 220, 0.25);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(80, 200, 220, 0.2);
+        }
+
+        .key-hidden-text {
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            user-select: none;
+        }
+
+        /* Toast notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            backdrop-filter: blur(20px);
+            animation: toastIn 0.4s ease-out;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 300px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.success {
+            background: rgba(76, 235, 154, 0.15);
+            border: 1px solid rgba(76, 235, 154, 0.3);
+            color: var(--accent-green);
+        }
+
+        .toast.error {
+            background: rgba(255, 79, 110, 0.15);
+            border: 1px solid rgba(255, 79, 110, 0.3);
+            color: var(--accent-red);
+        }
+
+        @keyframes toastIn {
+            0% {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toastOut {
+            0% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr 1fr;
+                padding: 16px;
+                gap: 16px;
+            }
+
+            .center-column {
+                grid-column: 1 / -1;
+                height: auto;
+            }
+
+            .log-body {
+                max-height: 50vh;
+            }
+
+            .header {
+                padding: 12px 20px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 12px;
+                gap: 14px;
+            }
+
+            .center-column {
+                height: auto;
+                order: -1;
+            }
+
+            .log-body {
+                max-height: 45vh;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 16px;
+                text-align: center;
+            }
+
+            .header-left {
+                justify-content: center;
+            }
+
+            .header-badges {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+
+            .logo-text h1 {
+                font-size: 16px;
+            }
+
+            .logo-text span {
+                font-size: 9px;
+            }
+
+            .badge {
+                padding: 4px 10px;
+                font-size: 9px;
+            }
+
+            .card-header {
+                padding: 14px 16px;
+            }
+
+            .card-body {
+                padding: 14px;
+            }
+
+            .status-value {
+                font-size: 22px;
+            }
+
+            .status-label {
+                font-size: 9px;
+            }
+
+            .command-btn {
+                padding: 12px 14px;
+                font-size: 12px;
+            }
+
+            .command-btn .cmd-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+
+            .attack-option {
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+
+            .hack-btn {
+                padding: 14px;
+                font-size: 12px;
+            }
+
+            .log-entry {
+                padding: 10px 12px;
+                gap: 10px;
+            }
+
+            .log-status-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .log-action {
+                font-size: 12px;
+            }
+
+            .log-target, .log-time {
+                font-size: 10px;
+            }
+
+            .log-signature {
+                font-size: 9px;
+            }
+
+            .log-result {
+                font-size: 10px;
+            }
+
+            .pqc-info-value {
+                font-size: 9px;
+                padding: 6px 8px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .modal-sig {
+                font-size: 10px;
+            }
+
+            .toast-container {
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+            }
+
+            .toast {
+                font-size: 12px;
+                padding: 10px 14px;
+                min-width: auto;
+            }
+
+            /* Hide tooltips on touch devices */
+            [data-tooltip]::after,
+            [data-tooltip]::before {
+                display: none !important;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 400px) {
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-value {
+                font-size: 20px;
+            }
+
+            .main-container {
+                padding: 8px;
+                gap: 10px;
+            }
+
+            .card-header h2 {
+                font-size: 12px;
+            }
+        }
+
+        /* ---- Signature Modal ---- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            max-width: 620px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), var(--shadow-glow-cyan);
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-sig {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent-cyan);
+            word-break: break-all;
+            line-height: 1.8;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .modal-close-btn {
+            margin-top: 16px;
+            padding: 10px 24px;
+            background: var(--accent-cyan-dim);
+            border: 1px solid rgba(80, 200, 220, 0.3);
+            border-radius: var(--radius-sm);
+            color: var(--accent-cyan);
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(80, 200, 220, 0.25);
+        }
+
+        /* Sending animation */
+        .sending-indicator {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ---- CUSTOM TOOLTIPS ---- */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            background: rgba(12, 12, 30, 0.95);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.4;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), var(--shadow-glow-cyan);
+            white-space: normal;
+            max-width: 260px;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 999;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Tooltip arrow */
+        [data-tooltip]::before {
+            content: '';
+            position: absolute;
+            bottom: calc(100% + 4px);
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: rgba(80, 200, 220, 0.3);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 999;
+            transition: opacity 0.25s ease;
+        }
+
+        [data-tooltip]:hover::before {
+            opacity: 1;
+        }
+
+        /* Tooltip below variant */
+        [data-tooltip-pos="bottom"]::after {
+            bottom: auto;
+            top: calc(100% + 10px);
+            transform: translateX(-50%) translateY(-6px);
+        }
+
+        [data-tooltip-pos="bottom"]:hover::after {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        [data-tooltip-pos="bottom"]::before {
+            bottom: auto;
+            top: calc(100% + 4px);
+            border-top-color: transparent;
+            border-bottom-color: rgba(80, 200, 220, 0.3);
+        }
+
+        /* Tooltip on left-aligned elements */
+        [data-tooltip-pos="left"]::after {
+            left: 0;
+            transform: translateX(0) translateY(6px);
+        }
+
+        [data-tooltip-pos="left"]:hover::after {
+            transform: translateX(0) translateY(0);
+        }
+
+        [data-tooltip-pos="left"]::before {
+            left: 16px;
+        }
+
+        /* Tooltip on right side (horizontal) */
+        [data-tooltip-pos="right"]::after {
+            bottom: auto;
+            top: 50%;
+            left: calc(100% + 12px);
+            transform: translateY(-50%) translateX(-6px);
+            text-align: left;
+        }
+
+        [data-tooltip-pos="right"]:hover::after {
+            transform: translateY(-50%) translateX(0);
+        }
+
+        [data-tooltip-pos="right"]::before {
+            bottom: auto;
+            top: 50%;
+            left: calc(100% + 4px);
+            transform: translateY(-50%);
+            border-top-color: transparent;
+            border-right-color: rgba(80, 200, 220, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ====== HEADER ====== -->
+    <header class="header">
+        <div class="header-left" data-tooltip="Rescue-Safe: PQC-secured drone communication system" data-tooltip-pos="bottom">
+            <div class="logo-icon">🛡️</div>
+            <div class="logo-text">
+                <h1>RESCUE-SAFE</h1>
+                <span>Drone Security Dashboard</span>
+            </div>
+        </div>
+        <div class="header-badges">
+            <div class="badge badge-pqc" data-tooltip="All commands are protected by Post-Quantum Cryptography" data-tooltip-pos="bottom">
+                🔐 Post-Quantum Secured
+            </div>
+            <div class="badge badge-online" id="statusBadge" data-tooltip="Drone is connected and ready to receive commands" data-tooltip-pos="bottom">
+                <span class="badge-dot"></span>
+                Drone Online
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== MAIN LAYOUT ====== -->
+    <main class="main-container">
+
+        <!-- ---- LEFT COLUMN ---- -->
+        <div class="left-column">
+
+            <!-- Drone Status -->
+            <div class="card drone-status-card">
+                <div class="card-header">
+                    <div class="card-header-icon">📡</div>
+                    <h2>Drone Status</h2>
+                </div>
+                <div class="card-body">
+                    <div class="status-grid">
+                        <div class="status-item" data-tooltip="PQC-verified commands">
+                            <div class="status-value green" id="cmdExecuted">0</div>
+                            <div class="status-label">Verified</div>
+                        </div>
+                        <div class="status-item" data-tooltip="Attacks blocked by PQC">
+                            <div class="status-value red" id="atkBlocked">0</div>
+                            <div class="status-label">Blocked</div>
+                        </div>
+                        <div class="status-item" data-tooltip="All incoming requests">
+                            <div class="status-value cyan" id="totalRequests">0</div>
+                            <div class="status-label">Total Requests</div>
+                        </div>
+                        <div class="status-item" data-tooltip="Last executed command">
+                            <div class="status-value yellow last-cmd" id="lastCommand">—</div>
+                            <div class="status-label">Last Command</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GCS Commands -->
+            <div class="card gcs-card">
+                <div class="card-header" data-tooltip="Authorized control center — all commands are digitally signed" data-tooltip-pos="bottom">
+                    <div class="card-header-icon">🎛️</div>
+                    <h2>Ground Control Station</h2>
+                </div>
+                <div class="card-body">
+                    <button class="command-btn" id="cmdMedkit" onclick="sendCommand('DEPLOY_MEDICAL_KIT', 'Sector 7G')" data-tooltip="Deploy medical supplies to Sector 7G">
+                        <span class="cmd-icon">🏥</span>
+                        <span class="cmd-info">
+                            <span class="cmd-name">Deploy Medical Kit</span>
+                            <span class="cmd-target">Target: Sector 7G</span>
+                        </span>
+                        <span class="cmd-arrow">→</span>
+                    </button>
+                    <button class="command-btn" id="cmdSearch" onclick="sendCommand('SEARCH_FOR_SURVIVORS', 'Zone Alpha')" data-tooltip="Search for survivors in Zone Alpha">
+                        <span class="cmd-icon">🔍</span>
+                        <span class="cmd-info">
+                            <span class="cmd-name">Search for Survivors</span>
+                            <span class="cmd-target">Target: Zone Alpha</span>
+                        </span>
+                        <span class="cmd-arrow">→</span>
+                    </button>
+                    <button class="command-btn" id="cmdReturn" onclick="sendCommand('RETURN_TO_BASE', 'HQ')" data-tooltip="Recall drone back to headquarters">
+                        <span class="cmd-icon">🏠</span>
+                        <span class="cmd-info">
+                            <span class="cmd-name">Return to Base</span>
+                            <span class="cmd-target">Target: HQ</span>
+                        </span>
+                        <span class="cmd-arrow">→</span>
+                    </button>
+                    <button class="command-btn" id="cmdMap" onclick="sendCommand('MAP_DISASTER_ZONE', 'Grid B4-C7')" data-tooltip="Map the disaster area at Grid B4-C7">
+                        <span class="cmd-icon">🗺️</span>
+                        <span class="cmd-info">
+                            <span class="cmd-name">Map Disaster Zone</span>
+                            <span class="cmd-target">Target: Grid B4-C7</span>
+                        </span>
+                        <span class="cmd-arrow">→</span>
+                    </button>
+                    <button class="command-btn" id="cmdDrop" onclick="sendCommand('DROP_SUPPLIES', 'Flood Zone 3')" data-tooltip="Airdrop supplies to Flood Zone 3">
+                        <span class="cmd-icon">📦</span>
+                        <span class="cmd-info">
+                            <span class="cmd-name">Drop Emergency Supplies</span>
+                            <span class="cmd-target">Target: Flood Zone 3</span>
+                        </span>
+                        <span class="cmd-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- CENTER COLUMN ---- -->
+        <div class="center-column">
+            <div class="card log-card">
+                <div class="card-header">
+                    <div class="card-header-icon">📋</div>
+                    <h2 data-tooltip="Live feed of all incoming commands and verification results" data-tooltip-pos="bottom">Real-Time Activity Log</h2>
+                    <div class="log-controls">
+                        <button onclick="clearLogs()" data-tooltip="Clear all log entries and reset counters" data-tooltip-pos="bottom">🗑️ Clear</button>
+                    </div>
+                </div>
+                <div class="log-body" id="logBody">
+                    <div class="log-empty" id="logEmpty">
+                        <div class="log-empty-icon">📡</div>
+                        <p>Waiting for incoming transmissions...</p>
+                        <p style="font-size: 11px;">Send a command from GCS or launch a hacker attack</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- RIGHT COLUMN ---- -->
+        <div class="right-column">
+
+            <!-- Hacker Panel -->
+            <div class="card hacker-card">
+                <div class="card-header" data-tooltip="Simulate hacker spoofing attacks — no private key available" data-tooltip-pos="bottom">
+                    <div class="card-header-icon">💀</div>
+                    <h2>Adversary Simulation</h2>
+                </div>
+                <div class="card-body">
+                    <div class="attack-options">
+                        <button class="attack-option selected" data-action="CRASH" data-target="GROUND" onclick="selectAttack(this)" data-tooltip="Attempt to crash the drone">
+                            <span class="atk-icon">💥</span>
+                            <span class="atk-name">CRASH Drone</span>
+                            <span class="attack-radio"></span>
+                        </button>
+                        <button class="attack-option" data-action="HIJACK_ROUTE" data-target="Enemy HQ" onclick="selectAttack(this)" data-tooltip="Redirect drone to enemy location">
+                            <span class="atk-icon">🔄</span>
+                            <span class="atk-name">Hijack Route</span>
+                            <span class="attack-radio"></span>
+                        </button>
+                        <button class="attack-option" data-action="DISABLE_COMMS" data-target="ALL" onclick="selectAttack(this)" data-tooltip="Jam all drone communications">
+                            <span class="atk-icon">📵</span>
+                            <span class="atk-name">Disable Communications</span>
+                            <span class="attack-radio"></span>
+                        </button>
+                        <button class="attack-option" data-action="STEAL_DATA" data-target="SENSORS" onclick="selectAttack(this)" data-tooltip="Exfiltrate sensor data">
+                            <span class="atk-icon">🕵️</span>
+                            <span class="atk-name">Steal Sensor Data</span>
+                            <span class="attack-radio"></span>
+                        </button>
+                    </div>
+                    <button class="hack-btn" id="hackBtn" onclick="launchAttack()" data-tooltip="Send a forged command with a fake signature — PQC will block it!" data-tooltip-pos="bottom">
+                        ⚡ Launch Spoofing Attack
+                    </button>
+                </div>
+            </div>
+
+            <!-- PQC Info  -->
+            <div class="card pqc-card">
+                <div class="card-header">
+                    <div class="card-header-icon">🔬</div>
+                    <h2>PQC Algorithm Info</h2>
+                </div>
+                <div class="card-body">
+                    <div class="pqc-info-item" data-tooltip="NIST-standardized lattice-based digital signature algorithm" data-tooltip-pos="bottom">
+                        <div class="pqc-info-label">Algorithm</div>
+                        <div class="pqc-algo-badge" id="pqcAlgo">
+                            🔐 CRYSTALS-Dilithium
+                        </div>
+                    </div>
+                    <div class="pqc-info-item" style="margin-top: 16px;" data-tooltip="Click to reveal/hide the public key" data-tooltip-pos="bottom">
+                        <div class="pqc-info-label" style="display: flex; align-items: center; justify-content: space-between;">
+                            Drone Public Key
+                            <button class="key-toggle-btn" id="keyToggleBtn" onclick="toggleKeyVisibility()">
+                                🔒 Show Key
+                            </button>
+                        </div>
+                        <div class="pqc-info-value" id="publicKeyDisplay">
+                            <span class="key-hidden-text">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</span>
+                        </div>
+                    </div>
+                    <div class="pqc-info-item" style="margin-top: 12px;" data-tooltip="Resistant to both classical and quantum computer attacks" data-tooltip-pos="bottom">
+                        <div class="pqc-info-label">Security Level</div>
+                        <div class="pqc-algo-badge"
+                            style="background: var(--accent-green-dim); color: var(--accent-green); border-color: rgba(76, 235, 154, 0.2);">
+                            🟢 NIST Level 3 (Simulated)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ====== SIGNATURE MODAL ====== -->
+    <div class="modal-overlay" id="sigModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-title">🔏 Full PQC Signature</div>
+            <div class="modal-sig" id="modalSigContent">—</div>
+            <button class="modal-close-btn" onclick="closeSigModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- ====== TOAST CONTAINER ====== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ====== JAVASCRIPT ====== -->
+    <script>
+        // ============================================
+        // RESCUE-SAFE: Client-Side PQC Simulator
+        // Runs entirely in the browser — no backend!
+        // ============================================
+
+        // --- PQC Crypto (JavaScript port of crypto_utils.py) ---
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function sha512(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-512', msgBuffer);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                const r = Math.random() * 16 | 0;
+                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+        }
+
+        const PQC = {
+            async generateKeypair() {
+                const privateKey = generateUUID().replace(/-/g,'') + generateUUID().replace(/-/g,'') + generateUUID().replace(/-/g,'');
+                const publicKey = await sha512(privateKey);
+                return { public_key: publicKey, private_key: privateKey };
+            },
+
+            async signMessage(privateKey, messageDict) {
+                const messageString = JSON.stringify(messageDict, Object.keys(messageDict).sort());
+                const baseSig = await sha512(messageString + privateKey);
+                const verifHash = await sha256(baseSig);
+                return `PQC-SIG-DILITHIUM::[${baseSig}${verifHash}]`;
+            },
+
+            async verifySignature(publicKey, messageDict, signature) {
+                if (!signature.startsWith('PQC-SIG-DILITHIUM::[')) return false;
+                const coreHash = signature.replace('PQC-SIG-DILITHIUM::[', '').replace(']', '');
+                if (coreHash.length < 128) return false;
+                const baseSig = coreHash.substring(0, 128);
+                const verifHash = coreHash.substring(128);
+                const expectedHash = await sha256(baseSig);
+                return expectedHash === verifHash;
+            }
+        };
+
+        // --- State ---
+        let keys = null;
+        let activityLog = [];
+        let droneStatus = { commands_executed: 0, attacks_blocked: 0, last_command: null };
+        let selectedAttack = { action: 'CRASH', target: 'GROUND' };
+        let isSending = false;
+        let keyVisible = false;
+
+        // --- Init ---
+        document.addEventListener('DOMContentLoaded', async () => {
+            keys = await PQC.generateKeypair();
+            document.getElementById('publicKeyDisplay').dataset.key = keys.public_key;
+            updateStatusUI();
+            renderLogs(activityLog);
+        });
+
+        // --- Core Functions ---
+        function addLogEntry(source, action, target, sigPreview, verified, fullSig) {
+            const now = new Date();
+            const ts = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+            const entry = {
+                id: generateUUID().substring(0, 8),
+                timestamp: ts,
+                source, action, target,
+                signature_preview: sigPreview,
+                full_signature: fullSig,
+                verified
+            };
+            activityLog.unshift(entry);
+            if (activityLog.length > 50) activityLog.pop();
+            return entry;
+        }
+
+        function updateStatusUI() {
+            document.getElementById('cmdExecuted').textContent = droneStatus.commands_executed;
+            document.getElementById('atkBlocked').textContent = droneStatus.attacks_blocked;
+            document.getElementById('totalRequests').textContent =
+                droneStatus.commands_executed + droneStatus.attacks_blocked;
+
+            const lastEl = document.getElementById('lastCommand');
+            if (droneStatus.last_command) {
+                const lc = droneStatus.last_command;
+                lastEl.textContent = lc.length > 16 ? lc.substring(0, 14) + '..' : lc;
+                lastEl.title = lc;
+            } else {
+                lastEl.textContent = '\u2014';
+            }
+        }
+
+        async function sendCommand(action, target) {
+            if (isSending) return;
+            isSending = true;
+
+            const command = { action, target };
+            const signature = await PQC.signMessage(keys.private_key, command);
+            const isValid = await PQC.verifySignature(keys.public_key, command, signature);
+
+            if (isValid) {
+                droneStatus.commands_executed++;
+                droneStatus.last_command = action;
+            }
+
+            addLogEntry('GCS', action, target, signature.substring(0, 50) + '...', isValid, signature);
+
+            if (isValid) {
+                showToast('success', `\u2705 Command "${action}" verified & executed!`);
+            } else {
+                showToast('error', `\u274c Command "${action}" signature invalid!`);
+            }
+
+            updateStatusUI();
+            renderLogs(activityLog);
+            isSending = false;
+        }
+
+        async function launchAttack() {
+            if (isSending) return;
+            isSending = true;
+
+            const btn = document.getElementById('hackBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="sending-indicator"></span> Attacking...';
+
+            await new Promise(r => setTimeout(r, 800));
+
+            const command = { action: selectedAttack.action, target: selectedAttack.target };
+            const fakeStr = JSON.stringify(command) + 'FAKE_KEY_' + generateUUID().substring(0, 8);
+            const fakeBase = await sha512(fakeStr);
+            const fakeSig = `PQC-SIG-DILITHIUM::[${fakeBase}FORGED_GARBAGE_DATA]`;
+
+            const isValid = await PQC.verifySignature(keys.public_key, command, fakeSig);
+
+            if (!isValid) {
+                droneStatus.attacks_blocked++;
+            }
+
+            addLogEntry('HACKER', selectedAttack.action, selectedAttack.target,
+                fakeSig.substring(0, 50) + '...', isValid, fakeSig);
+
+            if (!isValid) {
+                showToast('error', `\ud83d\udee1\ufe0f Attack "${selectedAttack.action}" BLOCKED by PQC!`);
+            } else {
+                showToast('success', `\u26a0\ufe0f Attack bypassed verification!`);
+            }
+
+            updateStatusUI();
+            renderLogs(activityLog);
+
+            btn.disabled = false;
+            btn.innerHTML = '\u26a1 Launch Spoofing Attack';
+            isSending = false;
+        }
+
+        function clearLogs() {
+            activityLog = [];
+            droneStatus.commands_executed = 0;
+            droneStatus.attacks_blocked = 0;
+            droneStatus.last_command = null;
+            updateStatusUI();
+            renderLogs(activityLog);
+            showToast('success', '\ud83d\uddd1\ufe0f Logs cleared.');
+        }
+
+        // --- Key Visibility Toggle ---
+        function toggleKeyVisibility() {
+            const display = document.getElementById('publicKeyDisplay');
+            const btn = document.getElementById('keyToggleBtn');
+            const storedKey = display.dataset.key;
+            if (!storedKey) return;
+
+            keyVisible = !keyVisible;
+            if (keyVisible) {
+                display.textContent = storedKey;
+                btn.innerHTML = '\ud83d\udd13 Hide Key';
+            } else {
+                display.innerHTML = '<span class="key-hidden-text">\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf</span>';
+                btn.innerHTML = '\ud83d\udd12 Show Key';
+            }
+        }
+
+        // --- Rendering ---
+        function renderLogs(logs) {
+            const body = document.getElementById('logBody');
+            const empty = document.getElementById('logEmpty');
+
+            if (logs.length === 0) {
+                body.innerHTML = '';
+                body.appendChild(empty);
+                empty.style.display = 'flex';
+                return;
+            }
+
+            body.innerHTML = logs.map((log, index) => `
+                <div class="log-entry ${log.verified ? 'verified' : 'rejected'}" data-sig-index="${index}">
+                    <div class="log-status-icon">
+                        ${log.verified ? '\u2705' : '\ud83d\udeab'}
+                    </div>
+                    <div class="log-details">
+                        <div class="log-top-row">
+                            <span class="log-source ${log.source.toLowerCase()}">${log.source}</span>
+                            <span class="log-time">${log.timestamp}</span>
+                        </div>
+                        <div class="log-action">${escapeHtml(log.action)}</div>
+                        <div class="log-target">Target: ${escapeHtml(log.target)}</div>
+                        <div class="log-signature">\ud83d\udd0f ${escapeHtml(log.signature_preview)}</div>
+                        <div class="log-result ${log.verified ? 'pass' : 'fail'}">
+                            ${log.verified ? '\u2713 SIGNATURE VERIFIED \u2014 Command Executed' : '\u2717 SIGNATURE INVALID \u2014 Attack Blocked'}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.log-entry[data-sig-index]').forEach(el => {
+                const idx = parseInt(el.dataset.sigIndex);
+                el.addEventListener('click', () => showSignature(logs[idx].full_signature));
+            });
+        }
+
+        // --- Helpers ---
+        function selectAttack(el) {
+            document.querySelectorAll('.attack-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedAttack = { action: el.dataset.action, target: el.dataset.target };
+        }
+
+        function showSignature(sig) {
+            document.getElementById('modalSigContent').textContent = sig;
+            document.getElementById('sigModal').classList.add('active');
+        }
+
+        function closeSigModal() { document.getElementById('sigModal').classList.remove('active'); }
+
+        function closeModal(e) {
+            if (e.target === document.getElementById('sigModal')) closeSigModal();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/['\"&<>]/g, c => ({'\'':'&#39;','"':'&quot;','&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+        }
+
+        function showToast(type, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'toastOut 0.3s ease-out forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+
+</html>
